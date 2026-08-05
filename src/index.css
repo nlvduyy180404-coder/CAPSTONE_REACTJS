@@ -1,65 +1,65 @@
+@import "tailwindcss";
+@import "flowbite/src/themes/default";
+@plugin "flowbite/plugin";
+@source "../node_modules/flowbite";
+
 :root {
   --font-family: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
   --bg-dark: #0f172a; /* Slate 900 */
   --bg-panel: #1e293b; /* Slate 800 */
   --bg-sidebar: #1e293b;
   --bg-hover: #334155; /* Slate 700 */
-  
+
   --text-primary: #f8fafc; /* Slate 50 */
   --text-secondary: #94a3b8; /* Slate 400 */
-  
+
   --primary-color: #3b82f6; /* Blue 500 */
   --primary-hover: #2563eb; /* Blue 600 */
-  
+
   --border-color: #334155; /* Slate 700 */
   --danger-color: #ef4444; /* Red 500 */
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+/*
+  Đặt trong @layer base để nằm cùng layer với Tailwind preflight.
+  Nếu để ngoài @layer, các rule này (không thuộc layer nào) sẽ luôn
+  được ưu tiên hơn MỌI class Tailwind (kể cả utilities) theo spec
+  cascade layers, khiến toàn bộ class Tailwind bên HomeTemplate
+  (pt-20, gap-4, flex...) mất tác dụng.
+*/
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
 
-body {
-  font-family: var(--font-family);
-  background-color: var(--bg-dark);
-  color: var(--text-primary);
-  min-height: 100vh;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
+  body {
+    font-family: var(--font-family);
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
 
-a {
-  text-decoration: none;
-  color: inherit;
-}
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
 
-ul {
-  list-style: none;
-}
+  ul {
+    list-style: none;
+  }
 
-button {
-  cursor: pointer;
-  border: none;
-  background: none;
-  font-family: inherit;
-}
+  button {
+    cursor: pointer;
+    border: none;
+    background: none;
+    font-family: inherit;
+  }
 
-input {
-  font-family: inherit;
+  input {
+    font-family: inherit;
+  }
 }
-
-/* Utilities */
-.flex { display: flex; }
-.flex-col { flex-direction: column; }
-.items-center { align-items: center; }
-.justify-center { justify-content: center; }
-.justify-between { justify-content: space-between; }
-.gap-1 { gap: 0.25rem; }
-.gap-2 { gap: 0.5rem; }
-.gap-3 { gap: 0.75rem; }
-.gap-4 { gap: 1rem; }
-.w-full { width: 100%; }
-.h-full { height: 100%; }
-.min-h-screen { min-height: 100vh; }

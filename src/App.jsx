@@ -6,15 +6,44 @@ import AdminUsers from './pages/admin/AdminUsers';
 import AdminFilms from './pages/admin/AdminFilms';
 import AdminShowtimes from './pages/admin/AdminShowtimes';
 import AdminCinemas from './pages/admin/AdminCinemas';
+import HomeTemplate from './pages/HomeTemplate/index.jsx';
+import Home from './pages/HomeTemplate/Home/Home.jsx';
+import ListMovie from './pages/HomeTemplate/ListMovie/ListMovie.jsx';
+import DetailMovie from './pages/HomeTemplate/DetailMovie/DetailMovie.jsx';
+import CinemaSystem from './pages/HomeTemplate/CinemaSystem/CinemaSystem.jsx';
+import CustomerLogin from './pages/HomeTemplate/Login/Login.jsx';
+import CustomerRegister from './pages/HomeTemplate/Register/Register.jsx';
+import Booking from './pages/HomeTemplate/Booking/Booking.jsx';
+import BaoVeRoute from './pages/HomeTemplate/_components/BaoVeRoute.jsx';
+import KhongTimThay from './pages/HomeTemplate/_components/KhongTimThay.jsx';
 
 function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<Navigate to="/login" replace />} />
+        {/* Trang khách hàng (HomeTemplate) */}
+        <Route path="/" element={<HomeTemplate />}>
+          <Route index element={<Home />} />
+          <Route path="list-movie" element={<ListMovie />} />
+          <Route path="list-movie/:id" element={<DetailMovie />} />
+          <Route path="cinema-system" element={<CinemaSystem />} />
+          <Route path="dang-nhap" element={<CustomerLogin />} />
+          <Route path="dang-ky" element={<CustomerRegister />} />
+          <Route
+            path="booking/:maLichChieu"
+            element={
+              <BaoVeRoute>
+                <Booking />
+              </BaoVeRoute>
+            }
+          />
+          <Route path="*" element={<KhongTimThay />} />
+        </Route>
+
+        {/* Trang quản trị */}
         <Route path="/login" element={<Login />} />
         <Route path="/dangnhap" element={<Login />} />
-        
+
         <Route path="/admin" element={<AdminLayout />}>
           <Route index element={<Navigate to="dashboard" replace />} />
           <Route path="dashboard" element={<AdminDashboard />} />
