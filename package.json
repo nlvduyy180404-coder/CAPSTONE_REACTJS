@@ -12,6 +12,7 @@
   "dependencies": {
     "@reduxjs/toolkit": "^2.12.0",
     "axios": "^1.18.1",
+    "dayjs": "^1.11.21",
     "flowbite": "^4.0.2",
     "lucide-react": "^1.27.0",
     "react": "^19.2.7",

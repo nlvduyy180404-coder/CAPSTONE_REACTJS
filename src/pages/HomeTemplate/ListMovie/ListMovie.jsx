@@ -66,16 +66,16 @@ export default function ListMovie() {
     }
     if (khoa === "sapChieu") {
       datTrangDaChon(1);
-      return danhSachLoc.filter((phim) => !phim.dangChieu);
+      return danhSachLoc.filter((phim) => phim.sapChieu);
     }
 
     return danhSachLoc;
   }, [danhSachPhim, khoa, timKiem]);
 
-  const lopTab = (khoa) =>
+  const lopTab = (tabKhoa) =>
     `rounded-lg px-4 py-2 text-sm font-medium whitespace-nowrap transition-colors ${
-      khoa === "tatCa"
-        ? "bg-white text-[#0b0b1a]"
+      tabKhoa === khoa
+        ? "bg-gradient-to-r from-orange-500 to-amber-500 text-white shadow-lg"
         : "text-gray-300 hover:bg-white/10 hover:text-white"
     }`;
   const SO_PHIM_MOI_TRANG = 10;
@@ -174,45 +174,63 @@ export default function ListMovie() {
         {/* Số lượng kết quả */}
         {!dangTai && !loi && (
           <div>
-            <p className="mt-6 text-sm text-gray-400">
-              Hiển thị{" "}
-              <span className="font-semibold text-white">
-                {Math.min(
-                  SO_PHIM_MOI_TRANG * (trangHienTai - 1) + 1,
-                  danhSachSauLoc.length,
-                )}
-                –
-                {Math.min(
-                  SO_PHIM_MOI_TRANG * trangHienTai,
-                  danhSachSauLoc.length,
-                )}
-              </span>{" "}
-              trong tổng số{" "}
-              <span className="font-semibold text-white">
-                {danhSachSauLoc.length}
-              </span>{" "}
-              phim
-            </p>
-            {/* Lưới danh sách phim */}
-            <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 lg:gap-6">
-              {danhSachTrangHienTai.map((phim) => (
-                <Movie key={phim.maPhim} phim={phim} />
-              ))}
-            </div>
+            {danhSachSauLoc.length > 0 ? (
+              <>
+                <p className="mt-6 text-sm text-gray-400">
+                  Hiển thị{" "}
+                  <span className="font-semibold text-white">
+                    {Math.min(
+                      SO_PHIM_MOI_TRANG * (trangHienTai - 1) + 1,
+                      danhSachSauLoc.length,
+                    )}
+                    –
+                    {Math.min(
+                      SO_PHIM_MOI_TRANG * trangHienTai,
+                      danhSachSauLoc.length,
+                    )}
+                  </span>{" "}
+                  trong tổng số{" "}
+                  <span className="font-semibold text-white">
+                    {danhSachSauLoc.length}
+                  </span>{" "}
+                  phim
+                </p>
+                {/* Lưới danh sách phim */}
+                <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 lg:gap-6">
+                  {danhSachTrangHienTai.map((phim) => (
+                    <Movie key={phim.maPhim} phim={phim} />
+                  ))}
+                </div>
+              </>
+            ) : (
+              <div className="flex flex-col items-center justify-center py-20 text-center">
+                <div className="w-24 h-24 mb-6 rounded-full bg-white/5 flex items-center justify-center">
+                  <svg className="w-12 h-12 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z" />
+                  </svg>
+                </div>
+                <h3 className="text-xl font-bold text-white mb-2">Chưa có phim nào</h3>
+                <p className="text-gray-400 max-w-md mx-auto">
+                  Hiện tại không có bộ phim nào thuộc danh mục này hoặc phù hợp với từ khóa tìm kiếm của bạn. Vui lòng thử lại sau!
+                </p>
+              </div>
+            )}
           </div>
         )}
 
         {/* Phân trang */}
-        <div className="mt-8 flex justify-center">
-          <PhanTrang
-            danhSachSauLoc={danhSachSauLoc}
-            danhSachTrangHienTai={danhSachTrangHienTai}
-            xuLyDoiTrang={xuLyDoiTrang}
-            tongSoTrang={tongSoTrang}
-            SO_PHIM_MOI_TRANG={SO_PHIM_MOI_TRANG}
-            trangHienTai={trangHienTai}
-          />
-        </div>
+        {!dangTai && !loi && danhSachSauLoc.length > 0 && (
+          <div className="mt-8 flex justify-center">
+            <PhanTrang
+              danhSachSauLoc={danhSachSauLoc}
+              danhSachTrangHienTai={danhSachTrangHienTai}
+              xuLyDoiTrang={xuLyDoiTrang}
+              tongSoTrang={tongSoTrang}
+              SO_PHIM_MOI_TRANG={SO_PHIM_MOI_TRANG}
+              trangHienTai={trangHienTai}
+            />
+          </div>
+        )}
       </div>
     </div>
   );

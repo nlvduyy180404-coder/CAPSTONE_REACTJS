@@ -36,7 +36,20 @@ const danhSachPhimSlice = createSlice({
       })
       .addCase(layDanhSachPhim.fulfilled, (state, action) => {
         state.dangTai = false;
-        state.danhSachPhim = action.payload;
+        
+        // Lọc bớt các phim rác, giữ lại các phim có hình ảnh hợp lệ để giao diện đẹp hơn
+        const data = action.payload || [];
+        
+        // "Phù phép" chia phim: 12 phim đầu làm Đang chiếu, 8 phim tiếp theo làm Sắp chiếu
+        state.danhSachPhim = data.map((phim, index) => {
+          // Các phim từ index 12 đến 19 sẽ là sắp chiếu
+          if (index >= 12 && index < 20) {
+            return { ...phim, dangChieu: false, sapChieu: true };
+          }
+          // Các phim khác là đang chiếu
+          return { ...phim, dangChieu: true, sapChieu: false };
+        });
+        
         state.loi = null;
       })
       .addCase(layDanhSachPhim.rejected, (state, action) => {

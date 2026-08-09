@@ -9,18 +9,18 @@ const AdminDashboard = () => {
       
       <div className="dashboard-cards">
         <div className="card">
-          <div className="card-icon">
-            <DollarSign size={24} />
+          <div className="card-icon text-orange-500 bg-orange-500/10">
+            <DollarSign size={26} />
           </div>
           <div className="card-info">
             <h3>Tổng doanh thu</h3>
-            <p>1,250,000,000 đ</p>
+            <p className="text-orange-400">1.25B đ</p>
           </div>
         </div>
 
-        <div className="card" style={{borderLeftColor: '#10b981'}}>
-          <div className="card-icon" style={{backgroundColor: '#d1fae5', color: '#10b981'}}>
-            <Ticket size={24} />
+        <div className="card" style={{borderLeftColor: '#34d399'}}>
+          <div className="card-icon" style={{backgroundColor: 'rgba(52, 211, 153, 0.1)', color: '#34d399'}}>
+            <Ticket size={26} />
           </div>
           <div className="card-info">
             <h3>Số vé đã bán</h3>
@@ -28,19 +28,19 @@ const AdminDashboard = () => {
           </div>
         </div>
 
-        <div className="card" style={{borderLeftColor: '#f59e0b'}}>
-          <div className="card-icon" style={{backgroundColor: '#fef3c7', color: '#f59e0b'}}>
-            <Users size={24} />
+        <div className="card" style={{borderLeftColor: '#fcd34d'}}>
+          <div className="card-icon" style={{backgroundColor: 'rgba(252, 211, 77, 0.1)', color: '#fcd34d'}}>
+            <Users size={26} />
           </div>
           <div className="card-info">
-            <h3>Thành viên</h3>
+            <h3>Thành viên mới</h3>
             <p>8,241</p>
           </div>
         </div>
 
-        <div className="card" style={{borderLeftColor: '#8b5cf6'}}>
-          <div className="card-icon" style={{backgroundColor: '#ede9fe', color: '#8b5cf6'}}>
-            <Building size={24} />
+        <div className="card" style={{borderLeftColor: '#c084fc'}}>
+          <div className="card-icon" style={{backgroundColor: 'rgba(192, 132, 252, 0.1)', color: '#c084fc'}}>
+            <Building size={26} />
           </div>
           <div className="card-info">
             <h3>Tổng số cụm rạp</h3>
@@ -50,16 +50,56 @@ const AdminDashboard = () => {
       </div>
       
       {/* Giả lập biểu đồ */}
-      <div style={{marginTop: '2rem', background: 'white', padding: '2rem', borderRadius: '8px', boxShadow: '0 1px 3px rgba(0,0,0,0.1)'}}>
-        <h3 style={{marginBottom: '1rem', color: '#334155'}}>Doanh thu theo tháng</h3>
-        <div style={{height: '250px', display: 'flex', alignItems: 'flex-end', gap: '2rem', borderBottom: '1px solid #e2e8f0', paddingBottom: '1rem'}}>
-          {/* Cột biểu đồ giả lập */}
-          <div style={{width: '10%', height: '40%', background: '#3b82f6', borderRadius: '4px 4px 0 0'}}></div>
-          <div style={{width: '10%', height: '60%', background: '#3b82f6', borderRadius: '4px 4px 0 0'}}></div>
-          <div style={{width: '10%', height: '50%', background: '#3b82f6', borderRadius: '4px 4px 0 0'}}></div>
-          <div style={{width: '10%', height: '80%', background: '#3b82f6', borderRadius: '4px 4px 0 0'}}></div>
-          <div style={{width: '10%', height: '70%', background: '#3b82f6', borderRadius: '4px 4px 0 0'}}></div>
-          <div style={{width: '10%', height: '100%', background: '#3b82f6', borderRadius: '4px 4px 0 0'}}></div>
+      <div className="glass-panel p-8 rounded-3xl border border-white/5 relative overflow-hidden mt-8 bg-[#0b0b1a]/60">
+        <div className="absolute top-0 right-0 w-64 h-64 bg-orange-500/5 rounded-full blur-[80px] pointer-events-none"></div>
+        <div className="relative z-10">
+          <h3 className="text-lg font-bold text-gray-300 mb-6 uppercase tracking-wide">Doanh thu theo tháng (VNĐ)</h3>
+          
+          <div className="h-64 flex items-end gap-6 border-b border-white/10 pb-4 relative">
+            {/* Grid lines (giả lập) */}
+            <div className="absolute top-0 w-full h-[1px] bg-white/5"></div>
+            <div className="absolute top-1/4 w-full h-[1px] bg-white/5"></div>
+            <div className="absolute top-2/4 w-full h-[1px] bg-white/5"></div>
+            <div className="absolute top-3/4 w-full h-[1px] bg-white/5"></div>
+            
+            {/* Cột biểu đồ giả lập */}
+            <div className="flex-1 h-full flex flex-col justify-end items-center group">
+              <div className="w-full bg-gradient-to-t from-orange-600/40 to-orange-400/80 rounded-t-md relative transition-all duration-300 group-hover:from-orange-500/60 group-hover:to-orange-300 shadow-[0_0_15px_rgba(249,115,22,0.2)]" style={{height: '40%'}}>
+                <span className="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 text-xs font-bold text-orange-300 transition-opacity bg-black/50 px-2 py-1 rounded">250M</span>
+              </div>
+              <span className="text-xs text-gray-500 mt-4 font-medium uppercase tracking-wider">T1</span>
+            </div>
+            <div className="flex-1 h-full flex flex-col justify-end items-center group">
+              <div className="w-full bg-gradient-to-t from-orange-600/40 to-orange-400/80 rounded-t-md relative transition-all duration-300 group-hover:from-orange-500/60 group-hover:to-orange-300 shadow-[0_0_15px_rgba(249,115,22,0.2)]" style={{height: '60%'}}>
+                <span className="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 text-xs font-bold text-orange-300 transition-opacity bg-black/50 px-2 py-1 rounded">400M</span>
+              </div>
+              <span className="text-xs text-gray-500 mt-4 font-medium uppercase tracking-wider">T2</span>
+            </div>
+            <div className="flex-1 h-full flex flex-col justify-end items-center group">
+              <div className="w-full bg-gradient-to-t from-orange-600/40 to-orange-400/80 rounded-t-md relative transition-all duration-300 group-hover:from-orange-500/60 group-hover:to-orange-300 shadow-[0_0_15px_rgba(249,115,22,0.2)]" style={{height: '50%'}}>
+                <span className="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 text-xs font-bold text-orange-300 transition-opacity bg-black/50 px-2 py-1 rounded">350M</span>
+              </div>
+              <span className="text-xs text-gray-500 mt-4 font-medium uppercase tracking-wider">T3</span>
+            </div>
+            <div className="flex-1 h-full flex flex-col justify-end items-center group">
+              <div className="w-full bg-gradient-to-t from-amber-600/40 to-amber-400/80 rounded-t-md relative transition-all duration-300 group-hover:from-amber-500/60 group-hover:to-amber-300 shadow-[0_0_15px_rgba(245,158,11,0.2)]" style={{height: '80%'}}>
+                <span className="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 text-xs font-bold text-amber-300 transition-opacity bg-black/50 px-2 py-1 rounded">800M</span>
+              </div>
+              <span className="text-xs text-amber-500 mt-4 font-bold uppercase tracking-wider">T4</span>
+            </div>
+            <div className="flex-1 h-full flex flex-col justify-end items-center group">
+              <div className="w-full bg-gradient-to-t from-orange-600/40 to-orange-400/80 rounded-t-md relative transition-all duration-300 group-hover:from-orange-500/60 group-hover:to-orange-300 shadow-[0_0_15px_rgba(249,115,22,0.2)]" style={{height: '70%'}}>
+                <span className="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 text-xs font-bold text-orange-300 transition-opacity bg-black/50 px-2 py-1 rounded">650M</span>
+              </div>
+              <span className="text-xs text-gray-500 mt-4 font-medium uppercase tracking-wider">T5</span>
+            </div>
+            <div className="flex-1 h-full flex flex-col justify-end items-center group">
+              <div className="w-full bg-gradient-to-t from-orange-600/40 to-orange-400/80 rounded-t-md relative transition-all duration-300 group-hover:from-orange-500/60 group-hover:to-orange-300 shadow-[0_0_15px_rgba(249,115,22,0.2)]" style={{height: '95%'}}>
+                <span className="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 text-xs font-bold text-orange-300 transition-opacity bg-black/50 px-2 py-1 rounded">1.1B</span>
+              </div>
+              <span className="text-xs text-gray-500 mt-4 font-medium uppercase tracking-wider">T6</span>
+            </div>
+          </div>
         </div>
       </div>
     </div>

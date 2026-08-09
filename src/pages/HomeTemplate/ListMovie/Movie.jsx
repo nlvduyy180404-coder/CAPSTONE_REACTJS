@@ -4,7 +4,7 @@ export default function Movie({ phim }) {
   const { maPhim, tenPhim, hinhAnh, danhGia, hot } = phim;
 
   return (
-    <div className="group flex flex-col overflow-hidden rounded-xl border border-white/10 bg-white/5 transition-colors hover:border-purple-500/50">
+    <div className="group flex flex-col overflow-hidden rounded-xl border border-white/10 bg-white/5 movie-card-hover">
       {/* Poster */}
       <div className="relative aspect-[2/3] w-full overflow-hidden">
         <img
@@ -12,6 +12,10 @@ export default function Movie({ phim }) {
           alt={tenPhim}
           loading="lazy"
           className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+          onError={(e) => {
+            e.target.onerror = null;
+            e.target.src = "https://placehold.co/400x600/0b0b1a/f97316?text=CYBER+MOVIE";
+          }}
         />
 
         {/* Badge HOT */}
@@ -26,21 +30,21 @@ export default function Movie({ phim }) {
           ★ {danhGia}
         </span>
 
-        <div className="absolute inset-0 flex items-end justify-center bg-gradient-to-t from-black/80 via-black/10 to-transparent p-3 opacity-100 transition-opacity duration-200 md:opacity-0 md:group-hover:opacity-100">
-          <Link to={`/list-movie/${maPhim}`}>
+        <div className="absolute inset-0 flex items-end justify-center bg-gradient-to-t from-black/90 via-black/30 to-transparent p-3 opacity-100 transition-opacity duration-200 md:opacity-0 md:group-hover:opacity-100">
+          <Link to={`/list-movie/${maPhim}`} className="w-full">
             <button
               type="button"
-              className="w-full rounded-lg bg-gradient-to-r from-purple-600 to-blue-600 px-3 py-2 text-xs font-semibold text-white transition-all hover:from-purple-500 hover:to-blue-500 sm:text-sm"
+              className="w-full rounded-lg bg-gradient-to-r from-orange-500 to-amber-500 px-3 py-2.5 text-xs font-semibold text-white transition-all hover:from-orange-400 hover:to-amber-400 sm:text-sm box-glow"
             >
-              Xem chi tiết
+              MUA VÉ NGAY
             </button>
           </Link>
         </div>
       </div>
 
       {/* Tên phim */}
-      <div className="p-3">
-        <h3 className="line-clamp-2 min-h-[2.5rem] text-sm font-semibold text-white sm:text-base">
+      <div className="p-4 text-center">
+        <h3 className="line-clamp-2 min-h-[2.5rem] text-sm font-semibold text-white sm:text-base text-glow">
           {tenPhim}
         </h3>
       </div>

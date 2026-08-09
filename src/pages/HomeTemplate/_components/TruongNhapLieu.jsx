@@ -25,10 +25,10 @@ export default function TruongNhapLieu({
           placeholder={placeholder}
           value={value}
           onChange={onChange}
-          className={`w-full rounded-lg border bg-white/5 px-3 py-2.5 text-sm text-white placeholder-gray-500 outline-none transition-colors ${
+          className={`w-full rounded-lg border bg-[#0b0b1a]/50 px-4 py-3 text-[15px] text-white placeholder-gray-500 outline-none transition-all duration-300 ${
             error
-              ? "border-red-500 focus:border-red-500"
-              : "border-white/10 focus:border-purple-500"
+              ? "border-red-500 focus:border-red-500 focus:shadow-[0_0_10px_rgba(239,68,68,0.2)]"
+              : "border-white/10 focus:border-orange-500 focus:shadow-[0_0_15px_rgba(249,115,22,0.3)]"
           }`}
         />
 
