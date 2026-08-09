@@ -100,7 +100,12 @@ export default function Footer() {
               <div className="text-gray-400 font-medium space-y-4 text-[15px]">
                 <div className="flex flex-col gap-1">
                   <span className="text-white font-bold text-lg">Nguyễn Lê Văn Duy</span>
-                  <span className="text-sm text-gray-500">Fullstack Developer</span>
+                  <span className="text-sm text-orange-400">Lead Fullstack Developer</span>
+                </div>
+                
+                <div className="flex flex-col gap-0.5 mt-3 pl-3 border-l-2 border-white/10">
+                  <span className="text-gray-300 font-medium text-[15px]">Nghĩa Trương</span>
+                  <span className="text-[13px] text-gray-500">Frontend Supporter</span>
                 </div>
                 
                 <a href="mailto:nlvduyy180404@gmail.com" className="flex items-center gap-3 mt-4 hover:text-orange-400 transition-colors group glass-panel p-3 rounded-xl border border-white/5 hover:border-orange-500/30 w-max">
